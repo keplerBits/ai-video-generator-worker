@@ -39,7 +39,7 @@ download_if_missing() {
     echo "    [skip] ${target} already exists"
   else
     echo "    [download] ${repo}/${filename} -> ${dest_dir}"
-    huggingface-cli download "${repo}" "${filename}" --local-dir "${dest_dir}" --local-dir-use-symlinks False
+    hf download "${repo}" "${filename}" --local-dir "${dest_dir}"
     if [ "$(dirname "${filename}")" != "." ] && [ -f "${dest_dir}/${filename}" ]; then
       mv "${dest_dir}/${filename}" "${target}"
     fi
@@ -48,7 +48,7 @@ download_if_missing() {
 
 echo "==> Downloading LTX-Video distilled checkpoint + T5 text encoder (~10-15s/video on 4090)"
 download_if_missing "Lightricks/LTX-Video" "ltx-video-2b-v0.9.5.safetensors" "${COMFY_DIR}/models/checkpoints"
-download_if_missing "Comfy-Org/LTX-Video_ComfyUI_repackaged" "split_files/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors" "${COMFY_DIR}/models/text_encoders"
+download_if_missing "comfyanonymous/flux_text_encoders" "t5xxl_fp8_e4m3fn_scaled.safetensors" "${COMFY_DIR}/models/text_encoders"
 
 echo "==> Downloading Wan FP8 480p models + UMT5 text encoder + VAE"
 download_if_missing "Comfy-Org/Wan_2.1_ComfyUI_repackaged" "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" "${COMFY_DIR}/models/text_encoders"
